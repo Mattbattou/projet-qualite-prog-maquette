@@ -13,49 +13,48 @@ gantt
     axisFormat  %d/%m
 
     section Commun (Démarrage)
-    UML, interfaces .h et format fichier   :a1, 2026-11-23, 5d
-    Mise en place Git, Doctest et CI       :a2, 2026-11-23, 4d
+    UML, signatures .h et format fichier     :a1, 2026-11-23, 5d
+    Mise en place Git, Doctest et CI         :a2, 2026-11-23, 4d
 
-    section Benjamin BOIL (UE & ECUE)
-    Classes UE, ECUE, UESimple, UEComposee :m1a, after a1, 10d
-    Tests Doctest UE/ECUE & PR             :m1b, after m1a, 5d
-    Rapport (Outils + UML propre)          :m1c, 2026-12-14, 18d
+    section 1. Benjamin BOIL (UE & ECUE)
+    Classes UE, ECUE, UESimple, UEComposee   :m1a, after a1, 7d
+    Tests Doctest UE/ECUE & PR sur main      :m1b, after m1a, 4d
+    Rapport (Outils + UML propre)            :m1c, after m1b, 14d
 
-    section Léon BOTTLAENDER (Choix, Semestre, Maquette)
-    Classes UEChoix, Semestre, Maquette    :m2a, after a1, 12d
-    Tests Doctest Maquette & PR            :m2b, after m2a, 5d
-    Rapport (Tâches + Gantt prévu/réel)    :m2c, 2026-12-14, 18d
+    section 2. Léon BOTTLAENDER (Choix, Semestre, Maquette)
+    Classes UEChoix, Semestre, Maquette      :m2a, after m1b, 8d
+    Tests Doctest Maquette & PR sur main     :m2b, after m2a, 4d
+    Rapport (Tâches + Gantt prévu/réel)      :m2c, after m2b, 14d
 
-    section Clément GOUGÉ (Sauvegarde / Chargement)
-    Sérialisation / Désérialisation flots  :m3a, after a1, 14d
-    Tests Doctest (stringstream) & PR      :m3b, after m3a, 5d
-    Rapport (Difficultés & Refactoring)    :m3c, 2026-12-16, 16d
+    section 3. Clément GOUGÉ (Sauvegarde / Chargement)
+    Format texte & prototypes flots          :m3a, after m1b, 6d
+    Sérialisation / Désérialisation Maquette :m3b, after m2a, 7d
+    Tests Doctest (stringstream) & PR        :m3c, after m3b, 5d
+    Rapport (Difficultés & Refactoring)      :m3d, after m3c, 7d
 
-    section Matthieu IMHOF (Affichages & Menu)
-    Afficheur Texte et HTML (table)        :m4a, after a1, 12d
-    Menu console interactif (main.cpp)     :m4b, after m2a, 8d
-    Tests Doctest Affichages & PR          :m4c, after m4a, 6d
-    Rapport (Outils & Synthèse)            :m4d, 2026-12-18, 15d
+    section 4. Matthieu IMHOF (Affichages & Menu)
+    Interface Afficheur & gabarit HTML       :m4a, after m1b, 7d
+    AfficheurTexte, AfficheurHTML & tests    :m4b, after m2b, 7d
+    Menu console interactif (main.cpp)       :m4c, after m3c, 5d
+    Rapport (Outils & Synthèse)              :m4d, after m4b, 8d
 
     section Intégration & Finalisation
-    Intégration complète et refactoring    :i1, 2026-12-21, 12d
-    Gel du code et tests finaux            :i2, 2027-01-02, 3d
-    Relecture croisée du rapport (~15p)    :i3, 2027-01-04, 4d
-    Rendu code source et rapport           :milestone, r1, 2027-01-08, 0d
-    Préparation et répétition soutenance   :s1, 2027-01-09, 3d
-    Soutenance (semaine du 11/01)          :milestone, s2, 2027-01-11, 0d
+    Intégration finale, gel code & refactor  :i1, after m4c, 2d
+    Assemblage et relecture rapport (~15p)   :i2, 2027-01-04, 4d
+    Rendu code source et rapport             :milestone, r1, 2027-01-08, 0d
+    Préparation et répétition soutenance     :s1, 2027-01-08, 3d
+    Soutenance (semaine du 11/01)            :milestone, s2, 2027-01-11, 0d
 ```
 
-## Jalons par semaine
+## Chaîne de dépendances (chemin critique)
 
-| Période | Objectif principal | Point de vigilance |
-| :--- | :--- | :--- |
-| **S1 (23–27 nov)** | **Conception commune** : UML, signatures `.h`, format du fichier texte, setup Git/Doctest. | Figer les `.h` de `UE`/`ECUE`/`Maquette` pour coder en parallèle sans se bloquer. |
-| **S2–S3 (28 nov – 13 déc)** | **Développement en parallèle** des 4 blocs + tests unitaires `doctest`. | Benjamin merge la hiérarchie `UE`/`ECUE` en priorité. |
-| **S4 (14–20 déc)** | **Intégration** (menu relié à `Maquette`, I/O et affichages) + début de rédaction du rapport. | Viser une version complète qui compile et tourne avant les vacances. |
-| **S5 (21 déc – 1er janv)** | **Période des fêtes (rythme allégé)** : refactoring (0 warning `-Weffc++`), cas limites, rédaction. | Éviter de laisser des fonctionnalités critiques pour janvier. |
-| **S6 (2–8 janv)** | **2–4 janv** : gel du code & tests finaux. **5–7 janv** : assemblage & relecture du rapport + Gantt réel. **8 janv** : **Rendu**. | Ne plus modifier le code après le 4–5 janvier. |
-| **S7 (9–15 janv)** | **Slides + répétition** (5 min chacun) puis **Soutenance**. | Préparer un jeu de données exemple (`.txt` + `.html`) pour la démo. |
+1. **Commun (23–27 nov)** : UML + signatures `.h` + format du fichier texte.
+2. **Benjamin (28 nov – 9 déc)** : développe et merge `UE`, `ECUE`, `UESimple`, `UEComposee` + tests Doctest → **débloque Léon**.
+3. **Léon (9–21 déc)** : développe et merge `UEChoix`, `Semestre`, `Maquette` + tests Doctest → **débloque Clément et les affichages de Matthieu**.
+   - *En parallèle* : Clément prépare le format texte / prototypes I/O, Matthieu prépare l'interface `Afficheur` et le gabarit HTML `<table>`.
+4. **Clément (17–29 déc)** : branche la sauvegarde/chargement sur `Maquette` + tests `stringstream` → **débloque le menu complet de Matthieu**.
+5. **Matthieu (21 déc – 3 janv)** : implémente `AfficheurTexte` et `AfficheurHTML` dès que `Maquette` est prête, puis assemble le menu console (`main.cpp`) dès que les entrées/sorties sont mergées.
+6. **Finalisation commune (3–8 janv)** : intégration finale, 0 warning `-Weffc++`, relecture croisée du rapport, rendu le **8 janvier 2027**.
 
 ## Répartition détaillée des tâches
 
