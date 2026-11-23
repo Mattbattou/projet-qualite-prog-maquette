@@ -2,12 +2,29 @@
 
 Application C++ en mode texte permettant de gérer la maquette de formation d'une année universitaire (deux semestres, UE simples, UE composées d'ECUE, UE à choix).
 
-## Fonctionnalités prévues
+## Structure du projet
 
-- Chargement et sauvegarde d'une maquette depuis/vers un fichier texte
-- Modification d'une maquette (ajout et suppression d'UE)
-- Affichage en mode texte simple
-- Export / affichage au format HTML (`<table>`)
+```text
+├── include/          # Fichiers d'en-tête (.h)
+├── src/              # Implémentations (.cpp) et main.cpp
+├── tests/            # Tests unitaires
+├── data/             # Exemples de maquettes (.txt) et exports (.html)
+└── CMakeLists.txt    # Configuration de compilation CMake
+```
+
+### Conventions de nommage
+
+- **1 classe = 1 `.h` + 1 `.cpp`** portant exactement le nom de la classe en `PascalCase` (ex. `UEComposee.h` / `UEComposee.cpp`).
+- Pas d'accents ni d'espaces dans les noms de fichiers.
+- Gardes d'inclusion (`#pragma once` ou `#ifndef ...`) dans chaque `.h`.
+
+## Compilation et exécution
+
+```bash
+cmake -B build
+cmake --build build
+./build/maquette
+```
 
 ## Workflow Git de l'équipe (4 membres)
 
