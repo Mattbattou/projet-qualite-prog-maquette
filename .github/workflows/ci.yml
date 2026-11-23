@@ -1,0 +1,24 @@
+name: CI - Compilation et Tests Doctest
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Compiler le projet et les tests
+        run: cmake --build build
+
+      - name: Exécuter les tests unitaires (Doctest)
+        run: ctest --test-dir build --output-on-failure

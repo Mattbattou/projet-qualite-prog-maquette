@@ -5,25 +5,35 @@ Application C++ en mode texte permettant de gérer la maquette de formation d'un
 ## Structure du projet
 
 ```text
-├── include/          # Fichiers d'en-tête (.h)
-├── src/              # Implémentations (.cpp) et main.cpp
-├── tests/            # Tests unitaires
-├── data/             # Exemples de maquettes (.txt) et exports (.html)
-└── CMakeLists.txt    # Configuration de compilation CMake
+├── include/            # Fichiers d'en-tête (.h)
+├── src/                # Implémentations (.cpp) et main.cpp
+├── tests/              # Tests unitaires Doctest (*Test.cpp)
+│   ├── external/       # doctest.h
+│   └── testmain.cpp    # Point d'entrée Doctest
+├── data/               # Exemples de maquettes (.txt) et exports (.html)
+├── docs/               # Planning et documentation (planning.md)
+├── .github/workflows/  # CI GitHub Actions (compilation + tests sur PR)
+└── CMakeLists.txt      # Configuration de compilation CMake
 ```
 
-### Conventions de nommage
+### Conventions du projet
 
-- **1 classe = 1 `.h` + 1 `.cpp`** portant exactement le nom de la classe en `PascalCase` (ex. `UEComposee.h` / `UEComposee.cpp`).
-- Pas d'accents ni d'espaces dans les noms de fichiers.
-- Gardes d'inclusion (`#pragma once` ou `#ifndef ...`) dans chaque `.h`.
+- **1 classe = 1 `.h` + 1 `.cpp`** portant exactement le nom de la classe en `PascalCase` (ex. `UEComposee.h` / `UEComposee.cpp`), sans accents ni espaces.
+- **1 fichier de test par classe** dans `tests/` nommé `MaClasseTest.cpp` (ex. `UEComposeeTest.cpp`).
+- Attributs privés préfixés par `d_`, utilisation de `const`, compilation sans avertissement (`-Wall -Wextra -Weffc++ -pedantic`).
 
-## Compilation et exécution
+## Compilation et tests
 
 ```bash
+# Configurer et compiler le programme + les tests
 cmake -B build
 cmake --build build
+
+# Lancer le programme
 ./build/maquette
+
+# Lancer les tests unitaires (Doctest)
+ctest --test-dir build --output-on-failure
 ```
 
 ## Workflow Git de l'équipe (4 membres)
