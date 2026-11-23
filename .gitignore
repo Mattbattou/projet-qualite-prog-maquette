@@ -1,0 +1,29 @@
+# Fichiers compilés C++
+*.o
+*.obj
+*.out
+*.exe
+*.app
+*.dSYM/
+*.a
+*.so
+*.dylib
+*.dll
+
+# Dossiers de build (CMake, Make, Qt, CLion...)
+build/
+build-*/
+cmake-build-*/
+out/
+
+# IDEs & éditeurs
+.vscode/
+.idea/
+*.pro.user*
+CMakeLists.txt.user*
+*.swp
+*~
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
