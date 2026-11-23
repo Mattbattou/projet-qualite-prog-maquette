@@ -1,6 +1,6 @@
 # Planning et répartition des tâches — Projet Qualité de Programmation
 
-- **Équipe** : Benjamin BOIL, Léon BOTTLAENDER, Matthieu IMHOF, Clément GOUGÉ
+- **Équipe** : Benjamin BOIL, Léon BOTTLAENDER, Clément GOUGÉ, Matthieu IMHOF
 - **Rendu code source et rapport** : vendredi 8 janvier 2027
 - **Soutenance** : semaine du 11 janvier 2027 (5 min par personne)
 
@@ -26,12 +26,12 @@ gantt
     Tests Doctest Maquette & PR            :m2b, after m2a, 5d
     Rapport (Tâches + Gantt prévu/réel)    :m2c, 2026-12-14, 18d
 
-    section Matthieu IMHOF (Sauvegarde / Chargement)
+    section Clément GOUGÉ (Sauvegarde / Chargement)
     Sérialisation / Désérialisation flots  :m3a, after a1, 14d
     Tests Doctest (stringstream) & PR      :m3b, after m3a, 5d
     Rapport (Difficultés & Refactoring)    :m3c, 2026-12-16, 16d
 
-    section Clément GOUGÉ (Affichages & Menu)
+    section Matthieu IMHOF (Affichages & Menu)
     Afficheur Texte et HTML (table)        :m4a, after a1, 12d
     Menu console interactif (main.cpp)     :m4b, after m2a, 8d
     Tests Doctest Affichages & PR          :m4c, after m4a, 6d
@@ -69,12 +69,12 @@ gantt
 - **Tests** : tests unitaires Doctest sur `UEChoix`, `Semestre` et `Maquette`.
 - **Rapport** : répartition des tâches, déroulement du projet et calendrier / diagramme de Gantt (prévu vs réel).
 
-### 3. Matthieu IMHOF — Sauvegarde et chargement (Flots et fichiers texte)
+### 3. Clément GOUGÉ — Sauvegarde et chargement (Flots et fichiers texte)
 - **Code C++** : sérialisation/désérialisation d'une maquette complète vers/depuis des flots (`std::ostream`/`std::istream`) et fichiers texte, avec gestion des erreurs de lecture.
 - **Tests** : tests unitaires Doctest via `std::stringstream` vérifiant qu'une maquette sauvée puis relue est identique.
 - **Rapport** : difficultés rencontrées, solutions apportées et remaniements (refactoring).
 
-### 4. Clément GOUGÉ — Affichages (Texte & HTML) et Menu console
+### 4. Matthieu IMHOF — Affichages (Texte & HTML) et Menu console
 - **Code C++** : affichage texte simple, génération et sauvegarde de la page HTML (`<table>` inspiré de l'énoncé), menu console interactif (`main.cpp`).
 - **Tests** : tests unitaires Doctest sur les sorties texte et HTML.
 - **Rapport** : pertinence des outils enseignés (Git, TDD, POO) et synthèse globale.
