@@ -10,7 +10,6 @@ Application C++ en mode texte permettant de gérer la maquette de formation d'un
 ├── tests/              # Tests unitaires Doctest (*Test.cpp)
 │   ├── external/       # doctest.h
 │   └── testmain.cpp    # Point d'entrée Doctest
-├── data/               # Exemples de maquettes (.txt) et exports (.html)
 ├── docs/               # Planning et documentation (planning.md)
 ├── .github/workflows/  # CI GitHub Actions (compilation + tests sur PR)
 └── CMakeLists.txt      # Configuration de compilation CMake
