@@ -7,10 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Ajouter ici les fichiers .cpp des classes (tout sauf main.cpp)
 set(LIB_SOURCES
-    # src/ECUE.cpp
-    # src/UE.cpp
-    # src/UESimple.cpp
-    # src/UEComposee.cpp
+    src/Heures.cpp
+    src/ECUE.cpp
+    src/UE.cpp
+    src/UESimple.cpp
+    src/UEComposee.cpp
     # src/UEChoix.cpp
     # src/Semestre.cpp
     # src/Maquette.cpp
@@ -19,6 +20,11 @@ set(LIB_SOURCES
 # Ajouter ici les fichiers *Test.cpp
 set(TEST_SOURCES
     tests/exempleTest.cpp
+    tests/HeuresTest.cpp
+    tests/ECUETest.cpp
+    tests/UETest.cpp
+    tests/UESimpleTest.cpp
+    tests/UEComposeeTest.cpp
 )
 
 # --- Exécutable principal ---

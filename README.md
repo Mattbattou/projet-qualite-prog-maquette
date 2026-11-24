@@ -21,6 +21,7 @@ Application C++ en mode texte permettant de gérer la maquette de formation d'un
 - **1 classe = 1 `.h` + 1 `.cpp`** portant exactement le nom de la classe en `PascalCase` (ex. `UEComposee.h` / `UEComposee.cpp`), sans accents ni espaces.
 - **1 fichier de test par classe** dans `tests/` nommé `MaClasseTest.cpp` (ex. `UEComposeeTest.cpp`).
 - Attributs privés préfixés par `d_`, utilisation de `const`, compilation sans avertissement (`-Wall -Wextra -Weffc++ -pedantic`).
+- Gardes d'inclusion `#ifndef` dans chaque `.h`, nommées d'après le fichier en majuscules : `UEComposee.h` → `#ifndef UECOMPOSEE_H` / `#define UECOMPOSEE_H` / `#endif // UECOMPOSEE_H`.
 
 ## Compilation et tests
 
