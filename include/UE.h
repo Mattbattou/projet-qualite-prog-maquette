@@ -11,7 +11,6 @@
 /// Le code est l'identifiant de l'UE : il n'est pas modifiable après la construction.
 class UE {
 public:
-    /// @throws std::invalid_argument si le code est vide, si ects < 0 ou si coeff <= 0.
     UE(std::string code, std::string intitule, int ects, double coeff);
     virtual ~UE() = default;
 

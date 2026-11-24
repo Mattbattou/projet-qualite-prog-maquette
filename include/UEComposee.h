@@ -14,7 +14,6 @@
 class UEComposee : public UE {
 public:
     /// Crée une UE composée sans ECUE.
-    /// @throws std::invalid_argument (voir UE::UE)
     UEComposee(std::string code, std::string intitule, int ects, double coeff);
 
     /// Somme des heures des ECUE, type par type (0 h s'il n'y a aucune ECUE).
