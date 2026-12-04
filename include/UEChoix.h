@@ -42,6 +42,10 @@ public:
     /// @param code de l UE
     /// @return l adresse de l UE
     UE& ue(const std::string& code);
+
+    /// Accès à une UE contenue par son code
+    /// @param code de l UE
+    /// @return l adresse de l UE
     const UE& ue(const std::string& code) const;
 
 private:
