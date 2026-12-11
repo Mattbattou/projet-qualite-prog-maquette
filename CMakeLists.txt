@@ -12,9 +12,9 @@ set(LIB_SOURCES
     src/UE.cpp
     src/UESimple.cpp
     src/UEComposee.cpp
-    # src/UEChoix.cpp
-    # src/Semestre.cpp
-    # src/Maquette.cpp
+    src/UEChoix.cpp
+    src/Semestre.cpp
+    src/Maquette.cpp
 )
 
 # Ajouter ici les fichiers *Test.cpp
@@ -25,6 +25,9 @@ set(TEST_SOURCES
     tests/UETest.cpp
     tests/UESimpleTest.cpp
     tests/UEComposeeTest.cpp
+    tests/UEChoixTest.cpp
+    tests/SemestreTest.cpp
+    tests/MaquetteTest.cpp
 )
 
 # --- Exécutable principal ---
