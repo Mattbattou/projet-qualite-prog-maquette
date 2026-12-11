@@ -45,6 +45,18 @@ TEST_CASE("[UE] Une UE est bien construite") {
         UESimple ue {CODE, INTITULE, ECTS, COEFF, HEURES};
         lesValeursDeLUESont(ue, CODE, INTITULE, ECTS, COEFF);
     }
+    SUBCASE("Un code vide est refusé") {
+        REQUIRE_THROWS_AS(UESimple(CODE_VIDE, INTITULE, ECTS, COEFF, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Des ECTS négatifs sont refusés") {
+        REQUIRE_THROWS_AS(UESimple(CODE, INTITULE, ECTS_NEGATIFS, COEFF, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Un coefficient nul est refusé") {
+        REQUIRE_THROWS_AS(UESimple(CODE, INTITULE, ECTS, COEFF_NUL, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Un coefficient négatif est refusé") {
+        REQUIRE_THROWS_AS(UESimple(CODE, INTITULE, ECTS, COEFF_NEGATIF, HEURES), std::invalid_argument);
+    }
 }
 
 TEST_CASE("[UE] Les modifications d'une UE sont correctes") {

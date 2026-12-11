@@ -31,7 +31,9 @@ TEST_CASE("[UESimple] Les heures d'une UE simple sont celles qui lui sont donné
         Heures heures {ue.heures()};
         REQUIRE(heures == HEURES);
     }
-
+    SUBCASE("Des heures négatives sont refusées") {
+        REQUIRE_THROWS_AS(UESimple(CODE, INTITULE, ECTS, COEFF, HEURES_NEGATIVES), std::invalid_argument);
+    }
 }
 
 TEST_CASE("[UESimple] Les modifications des heures d'une UE simple sont correctes") {
