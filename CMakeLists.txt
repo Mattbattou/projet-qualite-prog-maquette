@@ -15,6 +15,9 @@ set(LIB_SOURCES
     src/UEChoix.cpp
     src/Semestre.cpp
     src/Maquette.cpp
+    src/Afficheur.cpp
+    src/AfficheurTexte.cpp
+    src/AfficheurHTML.cpp
 )
 
 # Ajouter ici les fichiers *Test.cpp
@@ -28,6 +31,8 @@ set(TEST_SOURCES
     tests/UEChoixTest.cpp
     tests/SemestreTest.cpp
     tests/MaquetteTest.cpp
+    tests/AfficheurTexteTest.cpp
+    tests/AfficheurHTMLTest.cpp
 )
 
 # --- Exécutable principal ---

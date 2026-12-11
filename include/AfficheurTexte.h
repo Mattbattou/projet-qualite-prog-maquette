@@ -1,0 +1,6 @@
+#ifndef AFFICHEURTEXTE_H
+#define AFFICHEURTEXTE_H
+
+
+
+#endif // AFFICHEURTEXTE_H
