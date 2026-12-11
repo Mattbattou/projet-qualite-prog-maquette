@@ -5,6 +5,12 @@
 
 namespace {
 
+void verifierCode(const std::string& code) {
+    if (code.empty()) {
+        throw std::invalid_argument{"Le code d'une ECUE ne peut pas être vide"};
+    }
+}
+
 void verifierCoeff(const std::string& code, double coeff) {
     if (coeff <= 0.0) {
         throw std::invalid_argument{"Le coefficient de l'ECUE " + code
@@ -23,7 +29,11 @@ void verifierHeures(const std::string& code, const Heures& heures) {
 
 ECUE::ECUE(std::string code, std::string intitule, double coeff, const Heures& heures)
     : d_code{std::move(code)}, d_intitule{std::move(intitule)}, d_coeff{coeff}, d_heures{heures}
-{}
+{
+    verifierCode(d_code);
+    verifierCoeff(d_code, d_coeff);
+    verifierHeures(d_code, d_heures);
+}
 
 const std::string& ECUE::code() const {
     return d_code;

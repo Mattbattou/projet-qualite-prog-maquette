@@ -41,6 +41,18 @@ TEST_CASE("[ECUE] Une ECUE est bien construite") {
         ECUE ecue {CODE, INTITULE, COEFF, HEURES};
         lesValeursDeLECUESont(ecue, CODE, INTITULE, COEFF, HEURES);
     }
+    SUBCASE("Un code vide est refusé") {
+        REQUIRE_THROWS_AS(ECUE(CODE_VIDE, INTITULE, COEFF, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Un coefficient nul est refusé") {
+        REQUIRE_THROWS_AS(ECUE(CODE, INTITULE, COEFF_NUL, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Un coefficient négatif est refusé") {
+        REQUIRE_THROWS_AS(ECUE(CODE, INTITULE, COEFF_NEGATIF, HEURES), std::invalid_argument);
+    }
+    SUBCASE("Des heures négatives sont refusées") {
+        REQUIRE_THROWS_AS(ECUE(CODE, INTITULE, COEFF, HEURES_NEGATIVES), std::invalid_argument);
+    }
 }
 
 TEST_CASE("[ECUE] Les modifications d'une ECUE sont correctes") {

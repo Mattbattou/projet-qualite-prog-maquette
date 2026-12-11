@@ -9,6 +9,8 @@
 /// Le code est l'identifiant de l'ECUE : il n'est pas modifiable après la construction.
 class ECUE {
 public:
+    /// @throws std::invalid_argument si le code est vide, si coeff <= 0
+    ///         ou si une des heures est négative.
     ECUE(std::string code, std::string intitule, double coeff, const Heures& heures);
 
     const std::string& code() const;

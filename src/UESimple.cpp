@@ -17,7 +17,9 @@ void verifierHeures(const std::string& code, const Heures& heures) {
 UESimple::UESimple(std::string code, std::string intitule, int ects, double coeff,
                    const Heures& heures)
     : UE{std::move(code), std::move(intitule), ects, coeff}, d_heures{heures}
-{}
+{
+    verifierHeures(UE::code(), d_heures);
+}
 
 Heures UESimple::heures() const {
     return d_heures;

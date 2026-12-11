@@ -5,6 +5,12 @@
 
 namespace {
 
+void verifierCode(const std::string& code) {
+    if (code.empty()) {
+        throw std::invalid_argument{"Le code d'une UE ne peut pas être vide"};
+    }
+}
+
 void verifierEcts(const std::string& code, int ects) {
     if (ects < 0) {
         throw std::invalid_argument{"Les ECTS de l'UE " + code
@@ -23,7 +29,11 @@ void verifierCoeff(const std::string& code, double coeff) {
 
 UE::UE(std::string code, std::string intitule, int ects, double coeff)
     : d_code{std::move(code)}, d_intitule{std::move(intitule)}, d_ects{ects}, d_coeff{coeff}
-{}
+{
+    verifierCode(d_code);
+    verifierEcts(d_code, d_ects);
+    verifierCoeff(d_code, d_coeff);
+}
 
 const std::string& UE::code() const {
     return d_code;
